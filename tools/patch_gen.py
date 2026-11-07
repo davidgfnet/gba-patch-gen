@@ -12,33 +12,32 @@ import patchtool.generator
 import json, struct
 
 def generate_database(pdict, cdate, version, creator):
-  # Generate an index. It contains a bunch of blocks with lists of
-  # game code + patch offset (in doublewords). The codes are sorted so that
-  # implementations can load it faster by performing a sorted-search
-  # Code is 5 bytes (includes version) and 24 bit offset.
-  # C C C C V O O O   (Code/Version/Offset)
-  bpatches, bidx = [], b""
-  for gcode in sorted(pdict.keys()):
-    # Header + patches account for all space used.
-    pe = pdict[gcode]
-    pload = pe.payload()
-    if pload in bpatches:
-      # Already emitted, re-use it!
-      offset = sum(len(x) for x in bpatches[:bpatches.index(pload)])
-    else:
-      offset = sum(len(x) for x in bpatches)
-      bpatches.append(pload)
+  # Generate a two level index. The first level is a list of groups of games
+  # with their first two game code chars and version: C C V N
+  # The second level hasthe last two game code chars (C C) of every
+  # game, in row order (each group owns N consecutive entries).
+  # Once a game is located, the position in the index is used to walk the data
+  entries = sorted(pdict.values(), key=lambda pe: (
+    pe.gamecode()[:2], pe.gamever(), pe.gamecode()[2:]))
 
-    # Generate header and index entry
-    assert (offset % 4) == 0
-    offhdr = struct.pack("<I", pe.gamever() | ((offset // 4) << 8))
-    bidx += pe.gamecode().encode("ascii") + offhdr
+  groups = []
+  for pe in entries:
+    key = (pe.gamecode()[:2], pe.gamever())
+    # If a first level is full (byte count) we can always add more entries.
+    if not groups or groups[-1][0] != key or len(groups[-1][1]) == 255:
+      groups.append((key, []))
+    groups[-1][1].append(pe.gamecode()[2:])
 
-  bptch = b"".join(bpatches)
+  bidx = b"".join(
+    key[0].encode("ascii") + struct.pack("<BB", key[1], len(codes))
+    for key, codes in groups)
+  bidx += b"".join(
+    "".join(codes).encode("ascii") for key, codes in groups)
+  bptch = b"".join(pe.payload() for pe in entries)
 
-  # Pad index to be a multiple of block size as well as patch data
-  while len(bidx) % 512 != 0:
-    bidx += (b"\x00" * 8)
+  # Patch blocks are word aligned, pad the patch data to a block size.
+  while len(bidx) % 4 != 0:
+    bidx += b"\x00"
   while len(bptch) % 512 != 0:
     bptch += b"\x00"
 
@@ -50,9 +49,9 @@ def generate_database(pdict, cdate, version, creator):
   header = (struct.pack(
       "<IIII",
       0x31424450,         # "PTDB" signature
-      0x00010000,         # Version 1.0
+      0x00020000,         # Version 2.0
       len(pdict),         # Number of game patches in the database
-      len(bidx) // 512,   # Number of index blocks
+      len(groups),        # Number of index groups
     )
     + cdate               # 8 byte creation date string
     + version             # 8 byte creation date string
