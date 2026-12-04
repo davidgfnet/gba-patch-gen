@@ -97,70 +97,106 @@ def find_rom_funcs(rom, check_push=4):
 
   return thfuncs
 
+# SiiRTC (S-3511) command bytes are 0110CCCR (C: command, R: read)
+RTC_CMDS = {
+  0x60: "reset",
+  0x62: "setstatus",
+  0x63: "getstatus",
+  0x64: "setdatetime",
+  0x65: "getdatetime",
+  0x66: "settime",
+  0x67: "gettime",
+  0x68: "getalarm",
+  0x69: "setalarm",
+}
+
+# Emulates a function looking for SiiRTC hallmarks. Returns the GPIO write
+# sequence progress, the calls made with an RTC command as first argument
+# (r0), and any "mov rX, #cmd" instructions found.
+def emulate_rtc_func(rom, start, end):
+  def readrom(addr):
+    romaddr = (addr & 0x1FFFFFF)
+    if romaddr + 4 <= len(rom):
+      return struct.unpack("<I", rom[romaddr: romaddr+4])[0]
+    return None
+
+  usr_data = {"seq": 0, "mov": [], "calls": []}
+
+  def store_hook_callback(write_size, instr, address, value):
+    if not address.known() or not value.known():
+      return
+
+    addr = address.uint()
+    uval = value.uint()
+    if addr == 0x080000C4 and uval == 0x1 and usr_data["seq"] == 0:
+      usr_data["seq"] = 1
+    elif addr == 0x080000C4 and uval == 0x5 and usr_data["seq"] == 1:
+      usr_data["seq"] = 2
+    elif addr == 0x080000C6 and uval == 0x7 and usr_data["seq"] == 2:
+      usr_data["seq"] = 3
+
+  def call_hook_callback(instr, regs):
+    # Called on the second BL half, decode the full BL
+    bladdr = (instr.pc() & 0x1FFFFFF) - 2
+    target = decode_thumb_bl(bladdr, rom[bladdr:bladdr+4])
+    if target is not None and regs[0].known() and regs[0].uint() in RTC_CMDS:
+      usr_data["calls"].append((target, regs[0].uint()))
+
+  cpust = arm.CPUState(EMU_STCK - 128)
+  ex = arm.InstExecutor(cpust, store_cb=store_hook_callback,
+                        call_cb=call_hook_callback)
+  for j in range(start, end, 2):
+    op = struct.unpack("<H", rom[j:j+2])[0]
+    ex.addinst(arm.ThumbInst(ex, ROM_ADDR + j, op, readrom))
+    # Inst mov rX, 0x6Y  (2XII)
+    if op & 0xF8F0 == 0x2060 and (op & 0xFF) in RTC_CMDS:
+      usr_data["mov"].append(op & 0xFF)
+  ex.execute()
+  return usr_data
+
 def find_rtc_func(rom):
   thfuncs = find_rom_funcs(rom)
 
-  ret = {}
+  # Emulate all the functions that use the GPIO registers.
+  cands = {}
   for c in thfuncs:
     if (constant_in_range(rom, c, DATA_RANGE, 0x080000C4) and
         constant_in_range(rom, c, DATA_RANGE, 0x080000C6)):
-
       fnend = find_fn_end(rom, c)
+      info = emulate_rtc_func(rom, c, fnend)
+      if info["seq"] >= 2:
+        cands[c] = (fnend, info)
 
-      # Find some hallmarks of SiiRTC functions via emulation
+  # All SiiRTC functions call a "send command" routine, that takes the RTC
+  # command as first argument. Find it as any function called with several
+  # (distinct) RTC commands (there might be more than one driver copy).
+  sentcmds = {}
+  for fnend, info in cands.values():
+    for target, cmd in info["calls"]:
+      sentcmds.setdefault(target, set()).add(cmd)
+  senders = set(t for t, cmds in sentcmds.items() if len(cmds) >= 2)
 
-      def readrom(addr):
-        romaddr = (addr & 0x1FFFFFF)
-        if romaddr + 4 <= len(rom):
-          return struct.unpack("<I", rom[romaddr: romaddr+4])[0]
-        return None
+  # Iterate in address order so that the result is deterministic if the
+  # driver is present more than once (last one wins).
+  ret = {}
+  for c, (fnend, info) in sorted(cands.items()):
+    if senders:
+      # Identify functions by the command they send.
+      cmds = set(cmd for target, cmd in info["calls"] if target in senders)
+    else:
+      # Fallback, if the routine is inlined: look for command constants.
+      cmds = info["mov"]
 
-      def store_hook_callback(user_data, write_size, instr, address, value):
-        if not address.known() or not value.known():
-          return
+    # This can be several SiiRTC functions, we identify them by command ID.
+    ops = [RTC_CMDS[x] for x in cmds]
+    if len(ops) > 1:
+      if "reset" in ops and "setstatus" in ops:
+        ops = ["reset"]    # Reset calls set status, might be inlined
+      else:
+        ops = []
 
-        addr = address.uint()
-        uval = value.uint()
-        if addr == 0x080000C4 and uval == 0x1 and user_data["seq"] == 0:
-          user_data["seq"] = 1
-        elif addr == 0x080000C4 and uval == 0x5 and user_data["seq"] == 1:
-          user_data["seq"] = 2
-        elif addr == 0x080000C6 and uval == 0x7 and user_data["seq"] == 2:
-          user_data["seq"] = 3
-
-      usr_data = {"seq": 0, "mov": []}
-      def stcb(*args): store_hook_callback(usr_data, *args)
-      cpust = arm.CPUState(EMU_STCK - 128)
-      ex = arm.InstExecutor(cpust, store_cb=stcb)
-      for j in range(c, fnend, 2):
-        op = struct.unpack("<H", rom[j:j+2])[0]
-        ex.addinst(arm.ThumbInst(ex, ROM_ADDR + j, op, readrom))
-        # Inst mov rX, 0x6Y  (2XII)
-        if op & 0xF8F0 == 0x2060:
-          usr_data["mov"].append(op & 0xFF)
-      ex.execute()
-      if usr_data["seq"] >= 2 and usr_data["mov"]:
-        # This can be several SiiRTC functions, we identify them by command ID.
-        opmap = {
-          0x60: "reset",
-          0x62: "setstatus",
-          0x63: "getstatus",
-          0x64: "setdatetime",
-          0x65: "getdatetime",
-          0x66: "settime",
-          0x67: "gettime",
-          0x68: "getalarm",
-          0x69: "setalarm",
-        }
-        ops = [opmap[x] for x in usr_data["mov"]]
-        if len(ops) > 1:
-          if "reset" in ops and "setstatus" in ops:
-            ops = ["reset"]    # Reset calls set status, might be inlined
-          else:
-            ops = []
-
-        if ops:
-          ret[c] = (ops[0], fnend - c)
+    if ops:
+      ret[c] = (ops[0], fnend - c)
 
   # Find RTC probe, usually calls getstatus, reset, and gettime
   for c in thfuncs:
