@@ -49,12 +49,29 @@ def decode_thumb_bl(baseaddr, rombytes):
     return off
   return None
 
-def find_bx(rom, start):
+# Finds the function end (the offset past its last return instruction).
+# Similar to the gpsp block recog: find end insts but continue if we see a branch.
+def find_fn_end(rom, start):
+  targets = set()
   while start < len(rom) - 4:
     inst = struct.unpack("<H", rom[start:start+2])[0]
-    if (inst & 0xFF87) == 0x4700:
-      return start
-    start += 2
+    if (inst & 0xF000) == 0xD000 and (inst & 0x0F00) < 0x0E00:   # bcc
+      off = (inst & 0xFF) << 1
+      targets.add(start + 4 + (off - 0x200 if off & 0x100 else off))
+    elif (inst & 0xF800) == 0xE000:          # b label
+      off = (inst & 0x7FF) << 1
+      targets.add(start + 4 + (off - 0x1000 if off & 0x800 else off))
+
+    if ((inst & 0xFF87) == 0x4700 or       # bx rN
+        (inst & 0xFF87) == 0x4687 or       # mov pc, rN
+        (inst & 0xFF00) == 0xBD00 or       # pop {..., pc}
+        (inst & 0xF800) == 0xE000):        # b label
+      later = [t for t in targets if t > start]
+      if not later:
+        return start + 2
+      start = min(later)
+    else:
+      start += 2
 
   return 0
 
@@ -88,7 +105,7 @@ def find_rtc_func(rom):
     if (constant_in_range(rom, c, DATA_RANGE, 0x080000C4) and
         constant_in_range(rom, c, DATA_RANGE, 0x080000C6)):
 
-      fnend = find_bx(rom, c) + 2
+      fnend = find_fn_end(rom, c)
 
       # Find some hallmarks of SiiRTC functions via emulation
 
@@ -147,7 +164,7 @@ def find_rtc_func(rom):
 
   # Find RTC probe, usually calls getstatus, reset, and gettime
   for c in thfuncs:
-    fnend = find_bx(rom, c) + 2
+    fnend = find_fn_end(rom, c)
 
     missing = set({"getstatus", "reset", "gettime"})
     for i in range(c, fnend-4, 2):
@@ -162,12 +179,22 @@ def find_rtc_func(rom):
 
   return {v[0]: (k, v[1]) for k,v in ret.items()}
 
+def has_gpio_literals(rom):
+  found = 0
+  for (w,) in struct.iter_unpack("<I", rom[:len(rom) & ~3]):
+    if (w & ~2) == 0x080000C4:
+      found |= 1 << ((w >> 1) & 1)
+      if found == 3:
+        return True
+  return False
+
 def process_rom(rom, **kwargs):
   # Add ROM and index by gamecode/version
   gcode = rom[0x0AC: 0x0B0].decode("ascii")
   grev = rom[0x0BC]
 
-  if RTC_STRING not in rom:
+  # Find GPIO relevant constants, seems some modern ROMs dont have the string
+  if RTC_STRING not in rom and not has_gpio_literals(rom):
     return None
 
   fns = find_rtc_func(rom)
