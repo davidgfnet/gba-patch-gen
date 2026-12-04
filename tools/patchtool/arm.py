@@ -56,7 +56,7 @@ REG_PC = 15
 #
 # store_cb(write_size, instr, address, value)
 class InstExecutor(object):
-  def __init__(self, initial_state, store_cb=None, load_cb=None):
+  def __init__(self, initial_state, store_cb=None, load_cb=None, call_cb=None):
     self._init_state = initial_state
     self._insts = []
     self._insts_pcmap = {}
@@ -64,6 +64,7 @@ class InstExecutor(object):
     self._entry_queue = [0]
     self._user_store_cb = store_cb
     self._user_load_cb = load_cb
+    self._user_call_cb = call_cb
 
   def addinst(self, inst):
     self._insts_pcmap[inst._pc] = len(self._insts)
@@ -542,6 +543,10 @@ class ThumbInst(object):
 
   def _bl_jump(self, st):
     # TODO implement this as a proper branch (ie. like cond branches)
+    # Report the call (with its arguments) before the registers are clobbered
+    if self._executor._user_call_cb:
+      self._executor._user_call_cb(self, st.regs)
+
     st.regs[REG_LR] = st._provst.from_uint((self._pc + 2) | 1)
 
     # Assume a regular call, just wipe some registers and continue
