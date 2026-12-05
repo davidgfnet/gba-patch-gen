@@ -136,7 +136,7 @@ SWI1_WAITCNT_THUMB_PG = [
   0x8809,       # ldrh r1, [r1, #0]
   0xb402,       # push {r1}
   0xdf01,       # svc 1
-  0x4902,       # ldr r1, [pc, #8]
+  0x4901,       # ldr r1, [pc, #4]
   0xbc01,       # pop {r0}
   0x8008,       # strh r0, [r1, #0]
   0x4770,       # bx lr
