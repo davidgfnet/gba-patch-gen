@@ -13,6 +13,7 @@ import patchtool.save
 rtc_names = {
   "SiiRtcProbe": "probe_fn",
   "SiiRtcReset": "reset_fn",
+  "SiiRtcSetStatus": "setstatus_fn",
   "SiiRtcGetStatus": "getstatus_fn",
   "SiiRtcGetDateTime": "gettimedate_fn",
 }

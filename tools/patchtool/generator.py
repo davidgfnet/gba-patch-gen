@@ -325,6 +325,9 @@ def gen_rtc_patch(rtc_info):
                  ("getstatus_fn", RTC_STSRD_HNDLR), ("gettimedate_fn", RTC_GETTD_HNDLR)]:
     if fn in rtc_info:
       ret += gen_rtc_opc(int(rtc_info[fn]["addr"], 16), op)
+  # Setstatus does nothing (and returns success)
+  if "setstatus_fn" in rtc_info:
+    ret += gen_patchfunc(int(rtc_info["setstatus_fn"]["addr"], 16), True, True)
   return ret
 
 def gen_layout_patch(layout_info, romsize):

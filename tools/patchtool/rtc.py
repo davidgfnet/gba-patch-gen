@@ -236,13 +236,17 @@ def process_rom(rom, **kwargs):
   fns = find_rtc_func(rom)
   fns = {k: {"addr": hex(v[0]), "size": v[1]} for k,v in fns.items()}
 
-  if "reset" in fns and "getdatetime" in fns and "getstatus" in fns:
+  # Reset might just call setstatus (no reset command)
+  if ("reset" in fns or "setstatus" in fns) and "getdatetime" in fns and "getstatus" in fns:
     targets = {
       "getstatus_fn": fns["getstatus"],
       "gettimedate_fn": fns["getdatetime"],
       "gettime_fn": fns["gettime"],
-      "reset_fn": fns["reset"],
     }
+    if "reset" in fns:
+      targets["reset_fn"] = fns["reset"]
+    if "setstatus" in fns:
+      targets["setstatus_fn"] = fns["setstatus"]
     if "probe" in fns:
       targets["probe_fn"] = fns["probe"]
 
