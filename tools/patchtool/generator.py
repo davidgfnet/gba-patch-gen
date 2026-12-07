@@ -40,6 +40,8 @@ RTC_PROBE_HNDLR  = 0x0
 RTC_RESET_HNDLR  = 0x1
 RTC_STSRD_HNDLR  = 0x2
 RTC_GETTD_HNDLR  = 0x3
+RTC_SETTD_HNDLR  = 0x4
+RTC_SETTM_HNDLR  = 0x5
 
 EEPROM_RD_HNDLR  = 0x0
 EEPROM_WR_HNDLR  = 0x1
@@ -85,7 +87,7 @@ def gen_prgwr(addr, pgn):
   return [ (OPC_WR_BUF << 28) | (pgn << 25) | addr ]
 
 def gen_rtc_opc(addr, typenum):
-  assert typenum >= RTC_PROBE_HNDLR and typenum <= RTC_GETTD_HNDLR
+  assert typenum >= RTC_PROBE_HNDLR and typenum <= RTC_SETTM_HNDLR
   assert (addr & ~0x1FFFFFF) == 0
   return [ (OPC_RTC_HD << 28) | (typenum << 25) | addr ]
 
@@ -322,7 +324,8 @@ def gen_eeprom_patch(eeprom_info):
 def gen_rtc_patch(rtc_info):
   ret = []
   for fn, op in [("probe_fn", RTC_PROBE_HNDLR), ("reset_fn", RTC_RESET_HNDLR),
-                 ("getstatus_fn", RTC_STSRD_HNDLR), ("gettimedate_fn", RTC_GETTD_HNDLR)]:
+                 ("getstatus_fn", RTC_STSRD_HNDLR), ("gettimedate_fn", RTC_GETTD_HNDLR),
+                 ("settimedate_fn", RTC_SETTD_HNDLR), ("settime_fn", RTC_SETTM_HNDLR)]:
     if fn in rtc_info:
       ret += gen_rtc_opc(int(rtc_info[fn]["addr"], 16), op)
   # Setstatus does nothing (and returns success)

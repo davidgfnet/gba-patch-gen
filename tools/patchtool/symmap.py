@@ -16,6 +16,8 @@ rtc_names = {
   "SiiRtcSetStatus": "setstatus_fn",
   "SiiRtcGetStatus": "getstatus_fn",
   "SiiRtcGetDateTime": "gettimedate_fn",
+  "SiiRtcSetDateTime": "settimedate_fn",
+  "SiiRtcSetTime": "settime_fn",
 }
 flash_names = {
   "ReadFlashId": "ident",

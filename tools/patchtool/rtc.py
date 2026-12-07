@@ -247,6 +247,10 @@ def process_rom(rom, **kwargs):
       targets["reset_fn"] = fns["reset"]
     if "setstatus" in fns:
       targets["setstatus_fn"] = fns["setstatus"]
+    if "setdatetime" in fns:
+      targets["settimedate_fn"] = fns["setdatetime"]
+    if "settime" in fns:
+      targets["settime_fn"] = fns["settime"]
     if "probe" in fns:
       targets["probe_fn"] = fns["probe"]
 
