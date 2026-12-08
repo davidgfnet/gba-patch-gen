@@ -83,12 +83,24 @@ def constant_in_range(rom, offset, drange, constant):
         return True
   return False
 
+# Resolves Thumb to Thumb long branch veneers (as emitted by ld):
+#   bx pc; (pad); ldr ip, [pc]; bx ip; .word target|1
+def veneer_target(rom, off):
+  # Always word aligned since the ARM code requires it
+  if off % 4 == 0 and off + 16 <= len(rom):
+    bxpc, _, ldr, bxip, tgt = struct.unpack("<HHIII", rom[off:off+16])
+    if (bxpc == 0x4778 and ldr == 0xE59FC000 and bxip == 0xE12FFF1C and
+        (tgt & 0xFE000001) == 0x08000001 and (tgt & 0x1FFFFFE) + 16 <= len(rom)):
+      return tgt & 0x1FFFFFE
+  return off
+
 def find_rom_funcs(rom, check_push=4):
   # Find thumb  branch instructions and record addresses.
   thfuncs = set()
   for i in range(0, len(rom)-4, 2):
     off = decode_thumb_bl(i, rom[i:i+4])
     if off is not None and off > 0 and off < len(rom):
+      off = veneer_target(rom, off)
       if check_push:
         if is_func_prologue(rom[off:off+16], 0, check_push):
           thfuncs.add(off)
