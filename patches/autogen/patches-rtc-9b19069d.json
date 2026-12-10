@@ -13,6 +13,10 @@
           "addr": "0x1d36a0",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1d3960",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1d3814",
           "size": 176
@@ -24,6 +28,14 @@
         "reset_fn": {
           "addr": "0x1d361c",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1d376c",
+          "size": 168
+        },
+        "settimedate_fn": {
+          "addr": "0x1d38c4",
+          "size": 156
         }
       }
     }
@@ -42,6 +54,10 @@
           "addr": "0x1a9fa0",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1aa260",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1aa114",
           "size": 176
@@ -53,6 +69,18 @@
         "reset_fn": {
           "addr": "0x1a9f1c",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1aa06c",
+          "size": 168
+        },
+        "settime_fn": {
+          "addr": "0x1aa314",
+          "size": 156
+        },
+        "settimedate_fn": {
+          "addr": "0x1aa1c4",
+          "size": 156
         }
       }
     }
@@ -71,6 +99,10 @@
           "addr": "0x1d89b8",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1d8c78",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1d8b2c",
           "size": 176
@@ -82,6 +114,14 @@
         "reset_fn": {
           "addr": "0x1d8934",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1d8a84",
+          "size": 168
+        },
+        "settimedate_fn": {
+          "addr": "0x1d8bdc",
+          "size": 156
         }
       }
     }
@@ -100,6 +140,10 @@
           "addr": "0x25279c",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x252a5c",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x252910",
           "size": 176
@@ -111,6 +155,14 @@
         "reset_fn": {
           "addr": "0x252718",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x252868",
+          "size": 168
+        },
+        "settimedate_fn": {
+          "addr": "0x2529c0",
+          "size": 156
         }
       }
     }
@@ -129,6 +181,10 @@
           "addr": "0x24d000",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x24d2c0",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x24d174",
           "size": 176
@@ -140,6 +196,14 @@
         "reset_fn": {
           "addr": "0x24cf7c",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x24d0cc",
+          "size": 168
+        },
+        "settimedate_fn": {
+          "addr": "0x24d224",
+          "size": 156
         }
       }
     }
@@ -158,6 +222,10 @@
           "addr": "0x1d7110",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1d73d0",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1d7284",
           "size": 176
@@ -169,6 +237,14 @@
         "reset_fn": {
           "addr": "0x1d708c",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1d71dc",
+          "size": 168
+        },
+        "settimedate_fn": {
+          "addr": "0x1d7334",
+          "size": 156
         }
       }
     }
@@ -187,6 +263,10 @@
           "addr": "0xe4014",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0xe42d4",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0xe4188",
           "size": 176
@@ -198,6 +278,14 @@
         "reset_fn": {
           "addr": "0xe3f90",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0xe40e0",
+          "size": 168
+        },
+        "settimedate_fn": {
+          "addr": "0xe4238",
+          "size": 156
         }
       }
     }
@@ -216,6 +304,10 @@
           "addr": "0x1253c4",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x125684",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x125538",
           "size": 176
@@ -227,6 +319,14 @@
         "reset_fn": {
           "addr": "0x125340",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x125490",
+          "size": 168
+        },
+        "settimedate_fn": {
+          "addr": "0x1255e8",
+          "size": 156
         }
       }
     }
@@ -245,6 +345,10 @@
           "addr": "0xe3fd4",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0xe4294",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0xe4148",
           "size": 176
@@ -256,6 +360,14 @@
         "reset_fn": {
           "addr": "0xe3f50",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0xe40a0",
+          "size": 168
+        },
+        "settimedate_fn": {
+          "addr": "0xe41f8",
+          "size": 156
         }
       }
     }
@@ -274,6 +386,10 @@
           "addr": "0x290864",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x290b24",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x2909d8",
           "size": 176
@@ -285,6 +401,10 @@
         "reset_fn": {
           "addr": "0x2907e0",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x290930",
+          "size": 168
         }
       }
     }
@@ -303,6 +423,10 @@
           "addr": "0x1b0b4c",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1b0e0c",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1b0cc0",
           "size": 176
@@ -314,6 +438,10 @@
         "reset_fn": {
           "addr": "0x1b0ac8",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1b0c18",
+          "size": 168
         }
       }
     }
@@ -332,6 +460,10 @@
           "addr": "0x1b0b4c",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1b0e0c",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1b0cc0",
           "size": 176
@@ -343,6 +475,10 @@
         "reset_fn": {
           "addr": "0x1b0ac8",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1b0c18",
+          "size": 168
         }
       }
     }
@@ -361,6 +497,10 @@
           "addr": "0x1b0b4c",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1b0e0c",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1b0cc0",
           "size": 176
@@ -372,6 +512,10 @@
         "reset_fn": {
           "addr": "0x1b0ac8",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1b0c18",
+          "size": 168
         }
       }
     }
@@ -390,6 +534,10 @@
           "addr": "0x1b0adc",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1b0d9c",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1b0c50",
           "size": 176
@@ -401,6 +549,10 @@
         "reset_fn": {
           "addr": "0x1b0a58",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1b0ba8",
+          "size": 168
         }
       }
     }
@@ -419,6 +571,10 @@
           "addr": "0x1b0adc",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1b0d9c",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1b0c50",
           "size": 176
@@ -430,6 +586,10 @@
         "reset_fn": {
           "addr": "0x1b0a58",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1b0ba8",
+          "size": 168
         }
       }
     }
@@ -448,6 +608,10 @@
           "addr": "0x1b0adc",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1b0d9c",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1b0c50",
           "size": 176
@@ -459,6 +623,10 @@
         "reset_fn": {
           "addr": "0x1b0a58",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1b0ba8",
+          "size": 168
         }
       }
     }
@@ -477,17 +645,25 @@
           "addr": "0xbf30",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0xc1f0",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0xc0a4",
           "size": 176
         },
-        "probe_fn": {
-          "addr": "0xbdd4",
-          "size": 214
-        },
         "reset_fn": {
           "addr": "0xbeac",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0xbffc",
+          "size": 168
+        },
+        "settimedate_fn": {
+          "addr": "0xc154",
+          "size": 156
         }
       }
     }
@@ -506,6 +682,10 @@
           "addr": "0x2e9a68",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x2e9d28",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x2e9bdc",
           "size": 176
@@ -517,6 +697,10 @@
         "reset_fn": {
           "addr": "0x2e99e4",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x2e9b34",
+          "size": 168
         }
       }
     }
@@ -535,6 +719,10 @@
           "addr": "0x1e4db4",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1e5074",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1e4f28",
           "size": 176
@@ -546,6 +734,10 @@
         "reset_fn": {
           "addr": "0x1e4d30",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1e4e80",
+          "size": 168
         }
       }
     }
@@ -564,6 +756,10 @@
           "addr": "0x1e4db4",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1e5074",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1e4f28",
           "size": 176
@@ -575,6 +771,10 @@
         "reset_fn": {
           "addr": "0x1e4d30",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1e4e80",
+          "size": 168
         }
       }
     }
@@ -593,6 +793,10 @@
           "addr": "0x1e4d44",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1e5004",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1e4eb8",
           "size": 176
@@ -604,6 +808,10 @@
         "reset_fn": {
           "addr": "0x1e4cc0",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1e4e10",
+          "size": 168
         }
       }
     }
@@ -622,6 +830,10 @@
           "addr": "0x1e4d44",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1e5004",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1e4eb8",
           "size": 176
@@ -633,6 +845,10 @@
         "reset_fn": {
           "addr": "0x1e4cc0",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1e4e10",
+          "size": 168
         }
       }
     }
@@ -651,6 +867,10 @@
           "addr": "0x2e22dc",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x2e259c",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x2e2450",
           "size": 176
@@ -662,6 +882,10 @@
         "reset_fn": {
           "addr": "0x2e2258",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x2e23a8",
+          "size": 168
         }
       }
     }
@@ -680,6 +904,10 @@
           "addr": "0x1ed010",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1ed2d0",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1ed184",
           "size": 176
@@ -691,6 +919,10 @@
         "reset_fn": {
           "addr": "0x1ecf8c",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1ed0dc",
+          "size": 168
         }
       }
     }
@@ -709,6 +941,10 @@
           "addr": "0x1ed010",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1ed2d0",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1ed184",
           "size": 176
@@ -720,6 +956,10 @@
         "reset_fn": {
           "addr": "0x1ecf8c",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1ed0dc",
+          "size": 168
         }
       }
     }
@@ -738,6 +978,10 @@
           "addr": "0x1e00bc",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1e037c",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1e0230",
           "size": 176
@@ -749,6 +993,10 @@
         "reset_fn": {
           "addr": "0x1e0038",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1e0188",
+          "size": 168
         }
       }
     }
@@ -767,6 +1015,10 @@
           "addr": "0x1e00bc",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1e037c",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1e0230",
           "size": 176
@@ -778,6 +1030,10 @@
         "reset_fn": {
           "addr": "0x1e0038",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1e0188",
+          "size": 168
         }
       }
     }
@@ -796,6 +1052,10 @@
           "addr": "0x1e00a4",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1e0364",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1e0218",
           "size": 176
@@ -807,6 +1067,10 @@
         "reset_fn": {
           "addr": "0x1e0020",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1e0170",
+          "size": 168
         }
       }
     }
@@ -825,6 +1089,10 @@
           "addr": "0x1ecfa4",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1ed264",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1ed118",
           "size": 176
@@ -836,6 +1104,10 @@
         "reset_fn": {
           "addr": "0x1ecf20",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1ed070",
+          "size": 168
         }
       }
     }
@@ -854,6 +1126,10 @@
           "addr": "0x1ecfa4",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1ed264",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1ed118",
           "size": 176
@@ -865,6 +1141,10 @@
         "reset_fn": {
           "addr": "0x1ecf20",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1ed070",
+          "size": 168
         }
       }
     }
@@ -883,6 +1163,10 @@
           "addr": "0x1e004c",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1e030c",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1e01c0",
           "size": 176
@@ -894,6 +1178,10 @@
         "reset_fn": {
           "addr": "0x1dffc8",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1e0118",
+          "size": 168
         }
       }
     }
@@ -912,6 +1200,10 @@
           "addr": "0x1e004c",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1e030c",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1e01c0",
           "size": 176
@@ -923,6 +1215,10 @@
         "reset_fn": {
           "addr": "0x1dffc8",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1e0118",
+          "size": 168
         }
       }
     }
@@ -941,6 +1237,10 @@
           "addr": "0x1e0034",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1e02f4",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1e01a8",
           "size": 176
@@ -952,6 +1252,10 @@
         "reset_fn": {
           "addr": "0x1dffb0",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1e0100",
+          "size": 168
         }
       }
     }
@@ -970,6 +1274,10 @@
           "addr": "0x2f801c",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x2f82dc",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x2f8190",
           "size": 176
@@ -981,6 +1289,10 @@
         "reset_fn": {
           "addr": "0x2f7f98",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x2f80e8",
+          "size": 168
         }
       }
     }
@@ -999,6 +1311,10 @@
           "addr": "0x2eb2b0",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x2eb570",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x2eb424",
           "size": 176
@@ -1010,6 +1326,10 @@
         "reset_fn": {
           "addr": "0x2eb22c",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x2eb37c",
+          "size": 168
         }
       }
     }
@@ -1028,6 +1348,10 @@
           "addr": "0x1e849c",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1e875c",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1e8610",
           "size": 176
@@ -1039,6 +1363,10 @@
         "reset_fn": {
           "addr": "0x1e8418",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1e8568",
+          "size": 168
         }
       }
     }
@@ -1057,6 +1385,10 @@
           "addr": "0x1e849c",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1e875c",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1e8610",
           "size": 176
@@ -1068,6 +1400,10 @@
         "reset_fn": {
           "addr": "0x1e8418",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1e8568",
+          "size": 168
         }
       }
     }
@@ -1086,6 +1422,10 @@
           "addr": "0x1e842c",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1e86ec",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1e85a0",
           "size": 176
@@ -1097,6 +1437,10 @@
         "reset_fn": {
           "addr": "0x1e83a8",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1e84f8",
+          "size": 168
         }
       }
     }
@@ -1115,6 +1459,10 @@
           "addr": "0x1e842c",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1e86ec",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1e85a0",
           "size": 176
@@ -1126,6 +1474,10 @@
         "reset_fn": {
           "addr": "0x1e83a8",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1e84f8",
+          "size": 168
         }
       }
     }
@@ -1144,6 +1496,10 @@
           "addr": "0x1e1d30",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1e1ff0",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1e1ea4",
           "size": 176
@@ -1155,6 +1511,10 @@
         "reset_fn": {
           "addr": "0x1e1cac",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1e1dfc",
+          "size": 168
         }
       }
     }
@@ -1173,6 +1533,10 @@
           "addr": "0x1e1d30",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1e1ff0",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1e1ea4",
           "size": 176
@@ -1184,6 +1548,10 @@
         "reset_fn": {
           "addr": "0x1e1cac",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1e1dfc",
+          "size": 168
         }
       }
     }
@@ -1202,6 +1570,10 @@
           "addr": "0x2e3268",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x2e3528",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x2e33dc",
           "size": 176
@@ -1213,6 +1585,10 @@
         "reset_fn": {
           "addr": "0x2e31e4",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x2e3334",
+          "size": 168
         }
       }
     }
@@ -1231,6 +1607,10 @@
           "addr": "0x1e1cc0",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1e1f80",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1e1e34",
           "size": 176
@@ -1242,6 +1622,10 @@
         "reset_fn": {
           "addr": "0x1e1c3c",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1e1d8c",
+          "size": 168
         }
       }
     }
@@ -1260,6 +1644,10 @@
           "addr": "0x1e1cc0",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x1e1f80",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x1e1e34",
           "size": 176
@@ -1271,6 +1659,10 @@
         "reset_fn": {
           "addr": "0x1e1c3c",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x1e1d8c",
+          "size": 168
         }
       }
     }
@@ -1289,6 +1681,10 @@
           "addr": "0xecdf0",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0xed0b0",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0xecf64",
           "size": 176
@@ -1300,6 +1696,14 @@
         "reset_fn": {
           "addr": "0xecd6c",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0xecebc",
+          "size": 168
+        },
+        "settimedate_fn": {
+          "addr": "0xed014",
+          "size": 156
         }
       }
     }
@@ -1318,6 +1722,10 @@
           "addr": "0xecdf0",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0xed0b0",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0xecf64",
           "size": 176
@@ -1329,6 +1737,14 @@
         "reset_fn": {
           "addr": "0xecd6c",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0xecebc",
+          "size": 168
+        },
+        "settimedate_fn": {
+          "addr": "0xed014",
+          "size": 156
         }
       }
     }
@@ -1347,6 +1763,10 @@
           "addr": "0x24ed48",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x24f008",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x24eebc",
           "size": 176
@@ -1358,6 +1778,14 @@
         "reset_fn": {
           "addr": "0x24ecc4",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x24ee14",
+          "size": 168
+        },
+        "settimedate_fn": {
+          "addr": "0x24ef6c",
+          "size": 156
         }
       }
     }
@@ -1376,6 +1804,10 @@
           "addr": "0x24ed48",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x24f008",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x24eebc",
           "size": 176
@@ -1387,6 +1819,14 @@
         "reset_fn": {
           "addr": "0x24ecc4",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x24ee14",
+          "size": 168
+        },
+        "settimedate_fn": {
+          "addr": "0x24ef6c",
+          "size": 156
         }
       }
     }
@@ -1405,6 +1845,10 @@
           "addr": "0x24ece8",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x24efa8",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x24ee5c",
           "size": 176
@@ -1416,6 +1860,14 @@
         "reset_fn": {
           "addr": "0x24ec64",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x24edb4",
+          "size": 168
+        },
+        "settimedate_fn": {
+          "addr": "0x24ef0c",
+          "size": 156
         }
       }
     }
@@ -1434,6 +1886,10 @@
           "addr": "0x248afc",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x248dbc",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x248c70",
           "size": 176
@@ -1445,6 +1901,14 @@
         "reset_fn": {
           "addr": "0x248a78",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x248bc8",
+          "size": 168
+        },
+        "settimedate_fn": {
+          "addr": "0x248d20",
+          "size": 156
         }
       }
     }
@@ -1463,6 +1927,10 @@
           "addr": "0x24c724",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x24c9e4",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x24c898",
           "size": 176
@@ -1474,6 +1942,14 @@
         "reset_fn": {
           "addr": "0x24c6a0",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x24c7f0",
+          "size": 168
+        },
+        "settimedate_fn": {
+          "addr": "0x24c948",
+          "size": 156
         }
       }
     }
@@ -1492,6 +1968,10 @@
           "addr": "0x24c678",
           "size": 204
         },
+        "gettime_fn": {
+          "addr": "0x24c938",
+          "size": 180
+        },
         "gettimedate_fn": {
           "addr": "0x24c7ec",
           "size": 176
@@ -1503,6 +1983,14 @@
         "reset_fn": {
           "addr": "0x24c5f4",
           "size": 132
+        },
+        "setstatus_fn": {
+          "addr": "0x24c744",
+          "size": 168
+        },
+        "settimedate_fn": {
+          "addr": "0x24c89c",
+          "size": 156
         }
       }
     }
