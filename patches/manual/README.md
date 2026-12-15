@@ -14,7 +14,7 @@ backup saving code but do not use it (ie. password-style resuming).
 
 These patches override the detected save type or restrict it.
 
-save-hacks
+prot-hacks
 ----------
 
 Some games have some sort of "anti-piracy" check that tries to use SRAM

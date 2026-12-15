@@ -12,7 +12,7 @@
             "inst-offset": "0x33c",
             "inst-patchv": "0xe022"
           }
-	]
+        ]
       }
     }
   },
@@ -29,7 +29,7 @@
             "inst-offset": "0x332",
             "inst-patchv": "0xe02a"
           }
-	]
+        ]
       }
     }
   },
@@ -50,7 +50,7 @@
             "inst-offset": "0x162",
             "inst-patchv": "0xe026"
           }
-	]
+        ]
       }
     }
   },
@@ -71,7 +71,7 @@
             "inst-offset": "0x11a96",
             "inst-patchv": "0xe026"
           }
-	]
+        ]
       }
     }
   },
@@ -92,7 +92,7 @@
             "inst-offset": "0xcf84",
             "inst-patchv": "0xe0252001"
           }
-	]
+        ]
       }
     }
   }
