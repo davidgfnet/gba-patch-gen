@@ -50408,6 +50408,20 @@
           "tail-padding": 6857
         }
       },
+      "prot": {
+        "patch-sites": [
+          {
+            "inst-offset": "0xc3a4",
+            "inst-patchv": "0xe026",
+            "inst-type": "word16"
+          },
+          {
+            "inst-offset": "0x162",
+            "inst-patchv": "0xe026",
+            "inst-type": "word16"
+          }
+        ]
+      },
       "waitcnt": {
         "patch-sites": [
           {
@@ -50469,6 +50483,20 @@
           "tail-padding": 257453
         }
       },
+      "prot": {
+        "patch-sites": [
+          {
+            "inst-offset": "0x162",
+            "inst-patchv": "0xe026",
+            "inst-type": "word16"
+          },
+          {
+            "inst-offset": "0xcf84",
+            "inst-patchv": "0xe0252001",
+            "inst-type": "word32"
+          }
+        ]
+      },
       "waitcnt": {
         "patch-sites": [
           {
@@ -50529,6 +50557,20 @@
           "subheaders": [],
           "tail-padding": 164441
         }
+      },
+      "prot": {
+        "patch-sites": [
+          {
+            "inst-offset": "0x4480",
+            "inst-patchv": "0xe026",
+            "inst-type": "word16"
+          },
+          {
+            "inst-offset": "0x11a96",
+            "inst-patchv": "0xe026",
+            "inst-type": "word16"
+          }
+        ]
       },
       "waitcnt": {
         "patch-sites": [
@@ -50596,6 +50638,15 @@
           "tail-padding": 367593
         }
       },
+      "prot": {
+        "patch-sites": [
+          {
+            "inst-offset": "0x33c",
+            "inst-patchv": "0xe022",
+            "inst-type": "word16"
+          }
+        ]
+      },
       "waitcnt": {
         "patch-sites": [
           {
@@ -50661,6 +50712,15 @@
           "subheaders": [],
           "tail-padding": 111997
         }
+      },
+      "prot": {
+        "patch-sites": [
+          {
+            "inst-offset": "0x332",
+            "inst-patchv": "0xe02a",
+            "inst-type": "word16"
+          }
+        ]
       },
       "waitcnt": {
         "patch-sites": [
