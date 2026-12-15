@@ -1,0 +1,99 @@
+[
+  {
+    "game-code": "ALGE",
+    "game-version": 0,
+    "info-name": "Dragon Ball Z - The Legacy of Goku (USA).gba",
+
+    "targets": {
+      "prot": {
+        "patch-sites": [
+          {
+            "inst-type":   "word16",
+            "inst-offset": "0x33c",
+            "inst-patchv": "0xe022"
+          }
+	]
+      }
+    }
+  },
+  {
+    "game-code": "ALGP",
+    "game-version": 0,
+    "info-name": "Dragon Ball Z - The Legacy of Goku (Europe) (En,Fr,De,Es,It).gba",
+
+    "targets": {
+      "prot": {
+        "patch-sites": [
+          {
+            "inst-type":   "word16",
+            "inst-offset": "0x332",
+            "inst-patchv": "0xe02a"
+          }
+	]
+      }
+    }
+  },
+  {
+    "game-code": "ALFE",
+    "game-version": 0,
+    "info-name": "Dragon Ball Z - The Legacy of Goku II (USA).gba",
+    "targets": {
+      "prot": {
+        "patch-sites": [
+          {
+            "inst-type":   "word16",
+            "inst-offset": "0xc3a4",
+            "inst-patchv": "0xe026"
+          },
+          {
+            "inst-type":   "word16",
+            "inst-offset": "0x162",
+            "inst-patchv": "0xe026"
+          }
+	]
+      }
+    }
+  },
+  {
+    "game-code": "ALFP",
+    "game-version": 0,
+    "info-name": "Dragon Ball Z - The Legacy of Goku II (Europe) (En,Fr,De,Es,It).gba",
+    "targets": {
+      "prot": {
+        "patch-sites": [
+          {
+            "inst-type":   "word16",
+            "inst-offset": "0x4480",
+            "inst-patchv": "0xe026"
+          },
+          {
+            "inst-type":   "word16",
+            "inst-offset": "0x11a96",
+            "inst-patchv": "0xe026"
+          }
+	]
+      }
+    }
+  },
+  {
+    "game-code": "ALFJ",
+    "game-version": 0,
+    "info-game": "Dragon Ball Z - The Legacy of Goku II International (Japan).gba",
+    "targets": {
+      "prot": {
+        "patch-sites": [
+          {
+            "inst-type":   "word16",
+            "inst-offset": "0x162",
+            "inst-patchv": "0xe026"
+          },
+          {
+            "inst-type":   "word32",
+            "inst-offset": "0xcf84",
+            "inst-patchv": "0xe0252001"
+          }
+	]
+      }
+    }
+  }
+]

@@ -121,13 +121,15 @@ if __name__ == "__main__":
   maxwcnt = max([len(gobj.waitcnt_patches()) for gobj in fpatches.values()])
   maxirqh = max([len(gobj.irq_patches())     for gobj in fpatches.values()])
   maxrtcp = max([len(gobj.rtc_patches())     for gobj in fpatches.values()])
+  maxprot = max([len(gobj.prot_patches())    for gobj in fpatches.values()])
   maxlayo = max([len(gobj.layout_patches())  for gobj in fpatches.values()])
 
   maxpcnt = max([len(gobj.save_patches()) + len(gobj.waitcnt_patches()) +
-                 len(gobj.irq_patches()) + len(gobj.rtc_patches()) + len(gobj.layout_patches())
+                 len(gobj.irq_patches()) + len(gobj.rtc_patches()) +
+                 len(gobj.prot_patches()) + len(gobj.layout_patches())
                  for gobj in fpatches.values()])
 
-  print("Number of games:", len(fpatches), "| Maximum patch count:", maxsave, "(save)", maxwcnt, "(waitcnt)", maxirqh, "(irqhdr)", maxrtcp, "(rtc)", maxlayo, "(layout)", maxpcnt, "(total)")
+  print("Number of games:", len(fpatches), "| Maximum patch count:", maxsave, "(save)", maxwcnt, "(waitcnt)", maxirqh, "(irqhdr)", maxrtcp, "(rtc)", maxprot, "(prot)", maxlayo, "(layout)", maxpcnt, "(total)")
   if maxpcnt > 128:
     raise ValueError("Limit on patch count is artificially capped at 128 entries!")
 
@@ -143,6 +145,7 @@ if __name__ == "__main__":
       "save-patches": ["0x%08x" % x for x in fpatches[gcode].save_patches()],
       "irq-patches": ["0x%08x" % x for x in fpatches[gcode].irq_patches()],
       "rtc-patches": ["0x%08x" % x for x in fpatches[gcode].rtc_patches()],
+      "prot-patches": ["0x%08x" % x for x in fpatches[gcode].prot_patches()],
       "layout-patches": ["0x%08x" % x for x in fpatches[gcode].layout_patches()],
     })
 
@@ -182,6 +185,8 @@ if __name__ == "__main__":
       ofd.write('        wl += p["save-patches"]\n')
       ofd.write('      if sys.argv[1] == "irq":\n')
       ofd.write('        wl += p["irq-patches"]\n')
+      ofd.write('      if sys.argv[1] == "prot":\n')
+      ofd.write('        wl += p["prot-patches"]\n')
       ofd.write('      i = 0\n')
       ofd.write('      while i < len(wl):\n')
       ofd.write('        w = int(wl[i], 16); opc = w >> 28; n = (w >> 25) & 7; i += 1\n')

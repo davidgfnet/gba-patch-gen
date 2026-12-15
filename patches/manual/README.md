@@ -14,6 +14,15 @@ backup saving code but do not use it (ie. password-style resuming).
 
 These patches override the detected save type or restrict it.
 
+save-hacks
+----------
+
+Some games have some sort of "anti-piracy" check that tries to use SRAM
+even tho they ship EEPROM. The main issue is that this is done directly
+accessing 0x0E000000 and goes missing otherwise. These checks try to see
+if the cart is a bootleg (common back in the day). For this reason we
+manually patch the routines to skip them and make the game happy.
+
 240002024 patches
 -----------------
 

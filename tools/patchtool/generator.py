@@ -230,6 +230,24 @@ def waitcnt_filter(targets):
 
     targets["waitcnt"]["patch-sites"] = psites
 
+# "generic" patching (ie. word16/word32)
+def gen_generic_patch(tlist):
+  ret = []
+  for t in tlist:
+    if t["inst-type"] == "word16":
+      value = int(t["inst-patchv"], 16)
+      ret += gen_cpyhalfword(int(t["inst-offset"], 16), value)
+    elif t["inst-type"] == "word32":
+      if "inst-patchv" in t:
+        values = [int(t["inst-patchv"], 16)]
+      else:
+        values = [int(x, 16) for x in t["inst-patchvs"].split(",")]
+      ret += gen_cpywords(int(t["inst-offset"], 16), values)
+    else:
+      raise ValueError("Unsupported patch type!")
+
+  return ret
+
 # WaitCNT patching.
 def gen_waitcnt_patch(tlist, romsize, layoutinfo):
   ret = []
@@ -457,6 +475,9 @@ class GamePatch(object):
       romsize,
       targets.get("layout", {}).get("info", {}))
 
+    self._prot_patches = gen_generic_patch(
+      targets.get("prot", {}).get("patch-sites", []))
+
     self._save_patches = []
     self._irq_patches = []
     self._rtc_patches = []
@@ -486,6 +507,7 @@ class GamePatch(object):
     assert (len(self._waitcnt_patches)) < 256
     assert (len(self._irq_patches)) < 256
     assert (len(self._rtc_patches)) < 16
+    assert (len(self._prot_patches)) < 8
     assert (len(self._layout_patches)) <= 1        # Limit it to one single element
 
     self.save_type = 0      # No save
@@ -506,9 +528,9 @@ class GamePatch(object):
         self.save_type = 5    # FLASH 128KiB
 
     self._save_flags = self.save_type << 5
-    self._extra_flags = 0x1 if self._layout_patches else 0x0       # Indicate whether we have some layout (tail/hole) info
+    self._layout_flag = 0x1 if self._layout_patches else 0x0       # Indicate whether we have some layout (tail/hole) info
 
-    self._data = b"".join(struct.pack("<I", x) for x in self._waitcnt_patches + self._save_patches + self._irq_patches + self._rtc_patches + self._layout_patches)
+    self._data = b"".join(struct.pack("<I", x) for x in self._waitcnt_patches + self._save_patches + self._irq_patches + self._rtc_patches + self._prot_patches + self._layout_patches)
 
   def gamecode(self):
     return self._gamecode
@@ -520,7 +542,9 @@ class GamePatch(object):
     return (len(self._waitcnt_patches) |
             ((len(self._save_patches) | self._save_flags) << 8) |
             (len(self._irq_patches) << 16) |
-            ((len(self._rtc_patches) | (self._extra_flags << 4)) << 24))
+            (len(self._rtc_patches) << 24) |
+            (len(self._prot_patches) << 28) |
+            (self._layout_flag << 31))
 
   def gamever(self):
     return self._gamever
@@ -542,6 +566,9 @@ class GamePatch(object):
 
   def rtc_patches(self):
     return self._rtc_patches
+
+  def prot_patches(self):
+    return self._prot_patches
 
   def size(self):
     return len(self._data)
