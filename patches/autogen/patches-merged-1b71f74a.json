@@ -50719,6 +50719,28 @@
             "inst-offset": "0x332",
             "inst-patchv": "0xe02a",
             "inst-type": "word16"
+          },
+          {
+            "inst-offset": "0x4924",
+            "inst-patchv": "0xe02b",
+            "inst-type": "word16"
+          },
+          {
+            "inst-offset": "0x998e",
+            "inst-type": "str8-thumb"
+          },
+          {
+            "inst-offset": "0x9992",
+            "inst-type": "str8-thumb"
+          },
+          {
+            "inst-offset": "0x99aa",
+            "inst-type": "str32-thumb"
+          },
+          {
+            "inst-offset": "0x9a8e",
+            "inst-patchv": "0xe002",
+            "inst-type": "word16"
           }
         ]
       },
@@ -117938,6 +117960,22 @@
           "tail-padding": 64192
         }
       },
+      "prot": {
+        "patch-sites": [
+          {
+            "inst-offset": "0x2bda4",
+            "inst-type": "str8-thumb"
+          },
+          {
+            "inst-offset": "0x14a38",
+            "inst-type": "str8-thumb"
+          },
+          {
+            "inst-offset": "0x18af8",
+            "inst-type": "str32-thumb"
+          }
+        ]
+      },
       "waitcnt": {
         "patch-sites": [
           {
@@ -118003,6 +118041,22 @@
           "subheaders": [],
           "tail-padding": 81
         }
+      },
+      "prot": {
+        "patch-sites": [
+          {
+            "inst-offset": "0x3fe58",
+            "inst-type": "str8-thumb"
+          },
+          {
+            "inst-offset": "0x14a4c",
+            "inst-type": "str8-thumb"
+          },
+          {
+            "inst-offset": "0x18ba0",
+            "inst-type": "str32-thumb"
+          }
+        ]
       },
       "waitcnt": {
         "patch-sites": [
@@ -126297,6 +126351,20 @@
           "subheaders": [],
           "tail-padding": 292441
         }
+      },
+      "prot": {
+        "patch-sites": [
+          {
+            "inst-offset": "0x8b44",
+            "inst-patchv": "0xe0242001",
+            "inst-type": "word32"
+          },
+          {
+            "inst-offset": "0x2f8e",
+            "inst-patchv": "0xe002",
+            "inst-type": "word16"
+          }
+        ]
       },
       "waitcnt": {
         "patch-sites": [
@@ -168533,6 +168601,15 @@
           "subheaders": [],
           "tail-padding": 5141
         }
+      },
+      "prot": {
+        "patch-sites": [
+          {
+            "inst-offset": "0x53fc",
+            "inst-patchv": "0xe0292001",
+            "inst-type": "word32"
+          }
+        ]
       },
       "waitcnt": {
         "patch-sites": [
