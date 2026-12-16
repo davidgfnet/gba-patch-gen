@@ -28,6 +28,28 @@
             "inst-type":   "word16",
             "inst-offset": "0x332",
             "inst-patchv": "0xe02a"
+          },
+          {
+            "inst-type":   "word16",
+            "inst-offset": "0x4924",
+            "inst-patchv": "0xe02b"
+          },
+          {
+            "inst-type":   "str8-thumb",
+            "inst-offset": "0x998e"
+          },
+          {
+            "inst-type":   "str8-thumb",
+            "inst-offset": "0x9992"
+          },
+          {
+            "inst-type":   "str32-thumb",
+            "inst-offset": "0x99aa"
+          },
+          {
+            "inst-type":   "word16",
+            "inst-offset": "0x9a8e",
+            "inst-patchv": "0xe002"
           }
         ]
       }
@@ -91,6 +113,43 @@
             "inst-type":   "word32",
             "inst-offset": "0xcf84",
             "inst-patchv": "0xe0252001"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "game-code": "BG3E",
+    "game-version": 0,
+    "info-name": "Dragon Ball Z - Buu's Fury (USA).gba",
+    "targets": {
+      "prot": {
+        "patch-sites": [
+          {
+            "inst-type":   "word32",
+            "inst-offset": "0x8b44",
+            "inst-patchv": "0xe0242001"
+          },
+          {
+            "inst-type":   "word16",
+            "inst-offset": "0x2f8e",
+            "inst-patchv": "0xe002"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "game-code": "BT4E",
+    "game-version": 0,
+    "info-name": "Dragon Ball GT - Transformation (USA).gba",
+    "targets": {
+      "prot": {
+        "patch-sites": [
+          {
+            "inst-type":   "word32",
+            "inst-offset": "0x53fc",
+            "inst-patchv": "0xe0292001"
           }
         ]
       }

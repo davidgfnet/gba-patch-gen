@@ -243,6 +243,10 @@ def gen_generic_patch(tlist):
       else:
         values = [int(x, 16) for x in t["inst-patchvs"].split(",")]
       ret += gen_cpywords(int(t["inst-offset"], 16), values)
+    elif re.match("str[0-9]+-thumb", t["inst-type"]):
+      ret += gen_thumbnop(int(t["inst-offset"], 16))
+    elif re.match("str[0-9]+-arm", t["inst-type"]):
+      ret += gen_armnop(int(t["inst-offset"], 16))
     else:
       raise ValueError("Unsupported patch type!")
 
