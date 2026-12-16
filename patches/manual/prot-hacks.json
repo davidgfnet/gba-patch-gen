@@ -154,5 +154,51 @@
         ]
       }
     }
+  },
+  {
+    "game-code": "BDBE",
+    "game-version": 0,
+    "info-name": "Dragon Ball Z - Taiketsu (USA).gba",
+    "targets": {
+      "prot": {
+        "patch-sites": [
+          {
+            "inst-type":   "str8-thumb",
+            "inst-offset": "0x2bda4"
+          },
+          {
+            "inst-type":   "str8-thumb",
+            "inst-offset": "0x14a38"
+          },
+          {
+            "inst-type":   "str32-thumb",
+            "inst-offset": "0x18af8"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "game-code": "BDBP",
+    "game-version": 0,
+    "info-name": "Dragon Ball Z - Taiketsu (Europe) (En,Fr,De,Es,It).gba",
+    "targets": {
+      "prot": {
+        "patch-sites": [
+          {
+            "inst-type":   "str8-thumb",
+            "inst-offset": "0x3fe58"
+          },
+          {
+            "inst-type":   "str8-thumb",
+            "inst-offset": "0x14a4c"
+          },
+          {
+            "inst-type":   "str32-thumb",
+            "inst-offset": "0x18ba0"
+          }
+        ]
+      }
+    }
   }
 ]
