@@ -506,8 +506,8 @@ class GamePatch(object):
     assert (len(self._save_patches)) < 32          # Limit to 32, we use three MSB for save type
     assert (len(self._waitcnt_patches)) < 256
     assert (len(self._irq_patches)) < 256
-    assert (len(self._rtc_patches)) < 16
-    assert (len(self._prot_patches)) < 8
+    assert (len(self._rtc_patches)) < 256
+    assert (len(self._prot_patches)) < 256
     assert (len(self._layout_patches)) <= 1        # Limit it to one single element
 
     self.save_type = 0      # No save
@@ -528,7 +528,8 @@ class GamePatch(object):
         self.save_type = 5    # FLASH 128KiB
 
     self._save_flags = self.save_type << 5
-    self._layout_flag = 0x1 if self._layout_patches else 0x0       # Indicate whether we have some layout (tail/hole) info
+    self._layout_flag = 0x80 if self._layout_patches else 0x00       # Indicate whether we have some layout (tail/hole) info
+    self._extra_flag = 0x40 if len(self._rtc_patches) + len(self._prot_patches) > 0 else 0x00
 
     self._data = b"".join(struct.pack("<I", x) for x in self._waitcnt_patches + self._save_patches + self._irq_patches + self._rtc_patches + self._prot_patches + self._layout_patches)
 
@@ -539,18 +540,21 @@ class GamePatch(object):
     return struct.unpack("<I", self._gamecode.encode("ascii"))[0]
 
   def dbheader(self):
-    return (len(self._waitcnt_patches) |
-            ((len(self._save_patches) | self._save_flags) << 8) |
-            (len(self._irq_patches) << 16) |
-            (len(self._rtc_patches) << 24) |
-            (len(self._prot_patches) << 28) |
-            (self._layout_flag << 31))
+    # If RTC patches or Prot patches are present, a second word is added
+    h = struct.pack("<I", (len(self._waitcnt_patches) |
+                          ((len(self._save_patches) | self._save_flags) << 8) |
+                          (len(self._irq_patches) << 16) |
+                          ((self._extra_flag | self._layout_flag) << 24)))
+    if len(self._rtc_patches) + len(self._prot_patches) > 0:
+      h += struct.pack("<I", (len(self._rtc_patches) << 0) |
+                             (len(self._prot_patches) << 8))
+    return h
 
   def gamever(self):
     return self._gamever
 
   def payload(self):
-    return struct.pack("<I", self.dbheader()) + self._data
+    return self.dbheader() + self._data
 
   def waitcnt_patches(self):
     return self._waitcnt_patches

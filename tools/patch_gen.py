@@ -49,7 +49,7 @@ def generate_database(pdict, cdate, version, creator):
   header = (struct.pack(
       "<IIII",
       0x31424450,         # "PTDB" signature
-      0x00020000,         # Version 2.0
+      0x00030000,         # Version 3.0
       len(pdict),         # Number of game patches in the database
       len(groups),        # Number of index groups
     )
